@@ -3,7 +3,6 @@
 O **Cantina Tech 3.0** é uma aplicação web desenvolvida em **Ruby on Rails** para gerenciar as operações diárias de uma cantina escolar. O projeto evoluiu de uma versão em Ruby puro (2.0) para um sistema robusto (3.0) com persistência em banco de dados, autenticação de usuários e relatórios gerenciais dinâmicos.
 
 
-
 ## 🎯 Objetivo do Projeto
 Facilitar o registro de vendas, controle de estoque (produtos) e gestão de clientes (alunos), oferecendo uma visão clara do faturamento e desempenho da cantina através de uma interface intuitiva e personalizada com as cores do IF Baiano.
 
@@ -23,11 +22,10 @@ Este projeto consolidou conhecimentos fundamentais em desenvolvimento Web Full S
 ---
 
 ## ⚙️ Ferramentas e Tecnologias
-* **Linguagem:** Ruby 3.x
-* **Framework:** Ruby on Rails 7.x
-* **Banco de Dados:** SQLite 3
-* **Autenticação:** Devise (Garantindo login e registro de usuários)
-* **Frontend:** HTML5, CSS3 (Estilização inline e layouts dinâmicos com ERB)
+![Ruby](https://img.shields.io/badge/Ruby-CC342D?style=for-the-badge&logo=ruby&logoColor=white)
+![Rails](https://img.shields.io/badge/Rails-D30001?style=for-the-badge&logo=ruby-on-rails&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 
 ---
 
@@ -68,7 +66,7 @@ rails db:migrate
 rails server
 ```
 
-## 🌟 Créditos
-Projeto desenvolvido como parte da avaliação de Ruby on Rails pela **Turma de Ruby - IF Baiano**, em parceria com o **CEPEDI** e **Bolsa Futuro Digital**. 💎
+## 👨‍💻 Créditos
+⚡ Projeto desenvolvido pela **Turma de Ruby - IF Baiano** 🚀 Parceria: **CEPEDI** & **Bolsa Futuro Digital** 💎  
+✨ Status: `Em constante evolução`
 
-> **Status do Projeto:** 💎 Concluído (Etapa 2 - Transição para Rails)
