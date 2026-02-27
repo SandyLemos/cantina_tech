@@ -1,0 +1,27 @@
+<h1>📊 Relatórios Cantina Tech 3.0</h1>
+
+<div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px;">
+  <h3>💰 Faturamento Total</h3>
+  <p>O valor total vendido até agora é: <strong>R$ <%= number_with_precision(@total_geral, precision: 2) %></strong></p>
+</div>
+
+<div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px;">
+  <h3>🏆 Produto Mais Vendido</h3>
+  <% if @produto_mais_vendido %>
+    <p>Produto: <strong><%= @produto_mais_vendido[0].nome %></strong></p>
+    <p>Quantidade total: <strong><%= @produto_mais_vendido[1] %> unidades</strong></p>
+  <% else %>
+    <p>Nenhuma venda registrada.</p>
+  <% end %>
+</div>
+
+<div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px;">
+  <h3>👥 Desempenho dos Atendentes</h3>
+  <ul>
+    <% @atendimentos_por_funcionario.each do |funcionario, total| %>
+      <li><strong><%= funcionario.nome %>:</strong> <%= total %> atendimentos</li>
+    <% end %>
+  </ul>
+</div>
+
+<%= link_to "Voltar para Vendas", vendas_path %>

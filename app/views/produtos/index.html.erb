@@ -1,0 +1,20 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Produtos" %>
+
+<h1>Produtos</h1>
+
+<div id="produtos">
+  <% @produtos.each do |produto| %>
+    <%= render produto %>
+    <p>
+      <%= link_to "Show this produto", produto %>
+    </p>
+  <% end %>
+<div style="background: #e9ecef; padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+  <h2>Painel de Controle Cantina Tech</h2>
+  <%= link_to "📊 Ver Relatórios de Vendas", relatorios_vendas_path, class: "button", style: "background: blue; color: white; padding: 10px; text-decoration: none; border-radius: 5px;" %>
+</div>
+</div>
+
+<%= link_to "New produto", new_produto_path %>

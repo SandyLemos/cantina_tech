@@ -1,0 +1,46 @@
+<h1>Painel de Vendas - Cantina IF Baiano</h1>
+
+<% # 1. Lógica de Saudação %>
+<% hora_atual = Time.now.hour %>
+<% saudacao = (hora_atual < 12 ? "Bom dia" : (hora_atual < 18 ? "Boa tarde" : "Boa noite")) %>
+
+<div class="alerta-saudacao" style="background: #e7f3fe; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+  <h3><%= saudacao %>, aluno(a)! Seja bem-vindo à nossa Cantina.</h3>
+  <p>Hoje é dia: <%= Date.today.strftime("%d/%m/%Y") %></p>
+</div>
+
+<hr>
+
+<h2>Produtos em Destaque</h2>
+<ul>
+  <% @produtos.each do |produto| %>
+    <li>
+      <strong><%= produto.nome %></strong> - 
+      <% if produto.preco > 10 %>
+        <span style="color: red;">(Item Premium: <%= number_to_currency(produto.preco) %>)</span>
+      <% else %>
+        <span>(Preço Popular: <%= number_to_currency(produto.preco) %>)</span>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
+
+<hr>
+
+<h2>Registro de Vendas</h2>
+
+<div style="margin-bottom: 20px;">
+  <%= link_to "📊 Ver Relatórios Gerenciais", relatorios_vendas_path, style: "background: blue; color: white; padding: 10px; text-decoration: none; border-radius: 5px; font-weight: bold;" %>
+</div>
+
+<div id="vendas">
+  <% @vendas.each do |venda| %>
+    <div style="border-bottom: 1px solid #ddd; padding: 10px 0;">
+      <%= render venda %>
+      <p><%= link_to "Ver detalhes", venda %></p>
+    </div>
+  <% end %>
+</div>
+
+<br>
+<%= link_to "Nova Venda", new_venda_path, style: "background: #28a745; color: white; padding: 10px; text-decoration: none; border-radius: 5px;" %>
