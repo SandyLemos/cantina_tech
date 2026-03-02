@@ -6,7 +6,7 @@
 
   <div>
     <strong>Quantidade:</strong>
-    <%= venda.quantidade %>
+    <%= venda.item_pedidos.sum(:quantidade) %>
   </div>
 
   <div>
@@ -14,10 +14,18 @@
     <%= venda.cliente.nome %>
   </div>
 
-  <div>
-    <strong>Produto:</strong>
-    <%= venda.produto.nome %>
-  </div>
+ <div>
+  <strong>Produtos desta venda:</strong>
+  <ul>
+    <% venda.item_pedidos.each do |item| %>
+      <li>
+        <%= item.produto.nome %> 
+        (Qtd: <%= item.quantidade %>) - 
+        <%= number_to_currency(item.preco_unitario) %>
+      </li>
+    <% end %>
+  </ul>
+</div>
 
   <div>
     <strong>Funcionario:</strong>

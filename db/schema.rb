@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_27_004010) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_02_191613) do
   create_table "clientes", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "matricula"
@@ -24,6 +24,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_27_004010) do
     t.datetime "created_at", null: false
     t.string "nome"
     t.datetime "updated_at", null: false
+  end
+
+  create_table "item_pedidos", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.decimal "preco_unitario"
+    t.integer "produto_id", null: false
+    t.integer "quantidade"
+    t.datetime "updated_at", null: false
+    t.integer "venda_id", null: false
+    t.index ["produto_id"], name: "index_item_pedidos_on_produto_id"
+    t.index ["venda_id"], name: "index_item_pedidos_on_venda_id"
   end
 
   create_table "produtos", force: :cascade do |t|
@@ -51,15 +62,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_27_004010) do
     t.datetime "created_at", null: false
     t.datetime "data_hora"
     t.integer "funcionario_id", null: false
-    t.integer "produto_id", null: false
-    t.integer "quantidade"
     t.datetime "updated_at", null: false
     t.index ["cliente_id"], name: "index_vendas_on_cliente_id"
     t.index ["funcionario_id"], name: "index_vendas_on_funcionario_id"
-    t.index ["produto_id"], name: "index_vendas_on_produto_id"
   end
 
+  add_foreign_key "item_pedidos", "produtos"
+  add_foreign_key "item_pedidos", "vendas"
   add_foreign_key "vendas", "clientes"
   add_foreign_key "vendas", "funcionarios"
-  add_foreign_key "vendas", "produtos"
 end

@@ -34,6 +34,3 @@ Venda.create!(data_hora: DateTime.now, quantidade: 1, produto: p3, cliente: c2, 
 Venda.create!(data_hora: DateTime.now, quantidade: 3, produto: p5, cliente: c3, funcionario: f1)
 Venda.create!(data_hora: DateTime.now, quantidade: 1, produto: p2, cliente: c4, funcionario: f4)
 Venda.create!(data_hora: DateTime.now, quantidade: 2, produto: p6, cliente: c5, funcionario: f5)
-
-
-puts "Sucesso! O banco da Cantina Tech 3.0 está pronto."

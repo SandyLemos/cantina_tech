@@ -6,22 +6,24 @@
 </div>
 
 <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px;">
-  <h3>🏆 Produto Mais Vendido</h3>
-  <% if @produto_mais_vendido %>
-    <p>Produto: <strong><%= @produto_mais_vendido[0].nome %></strong></p>
-    <p>Quantidade total: <strong><%= @produto_mais_vendido[1] %> unidades</strong></p>
-  <% else %>
-    <p>Nenhuma venda registrada.</p>
-  <% end %>
+ <h3>🏆 Produto Mais Vendido</h3>
+<% if @produto_mais_vendido %>
+  <p>Produto: <strong><%= @produto_mais_vendido[0].nome %></strong></p>
+  <p>Quantidade total: <strong><%= @produto_mais_vendido[1] %> unidades</strong></p>
+<% else %>
+  <p>Nenhuma venda registrada até o momento.</p>
+<% end %>
 </div>
 
 <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px;">
   <h3>👥 Desempenho dos Atendentes</h3>
-  <ul>
-    <% @atendimentos_por_funcionario.each do |funcionario, total| %>
-      <li><strong><%= funcionario.nome %>:</strong> <%= total %> atendimentos</li>
-    <% end %>
-  </ul>
+ <ul>
+  <% @atendimentos_por_funcionario.each do |nome_funcionario, total| %>
+    <li>
+      <strong><%= nome_funcionario %>:</strong> <%= total %> atendimentos
+    </li>
+  <% end %>
+</ul>
 </div>
 
 <%= link_to "Voltar para Vendas", vendas_path %>
